@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Parking Spots for {{ lot.prime_location_name }}</h2>
+<div class="row">
+    {% for spot in details %}
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 {% if spot.is_occupied %}card-spot-occupied{% else %}card-spot-available{% endif %}">
+            <div class="card-body text-center">
+                <h5 class="card-title">Spot #{{ spot.spot_id }}</h5>
+                <p class="card-text">
+                    {% if spot.is_occupied %}
+                        Status: Occupied
+                    {% else %}
+                        Status: Available
+                    {% endif %}
+                </p>
+                {% if spot.is_occupied and spot.info %}
+                    <small>
+                        Parked by: {{ spot.info.username }} <br>
+                        Time: {{ spot.info.parked_since }}
+                    </small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<div class="mt-4">
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+{% endblock %}
