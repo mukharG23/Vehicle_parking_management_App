@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-5 mb-4 jumbotron-custom">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold">Welcome to the Vehicle Parking App</h1>
+        <p class="fs-4 lead">Find and book your parking spot with ease.</p>
+        <hr class="my-4">
+        <p>Log in to manage parking lots or register as a user to book a spot.</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('login') }}" role="button">Login</a>
+        <a class="btn btn-secondary btn-lg" href="{{ url_for('register') }}" role="button">Register</a>
+    </div>
+</div>
+{% endblock %}
